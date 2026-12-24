@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Olleya Samaya: Kannada panchanga</title>
 <meta name="description" content="Free Kannada panchanga and muhurta finder. Today's panchanga for your city, good times for what you are planning, festival dates and birth star finder. No login, no ads.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Olleya Samaya · ಒಳ್ಳೆಯ ಸಮಯ">
+<meta property="og:description" content="Free Kannada panchanga and muhurta finder. Today's panchanga for your city, good times for what you are planning, festival dates and birth star finder. No login, no ads.">
+<meta property="og:url" content="https://damalcheruvu.github.io/olleya-samaya/">
+<meta property="og:image" content="https://damalcheruvu.github.io/olleya-samaya/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7b916">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7b916'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23a51c28'/%3E%3C/svg%3E">
@@ -93,7 +101,9 @@ main.wrap{padding-top:1rem;padding-bottom:2.5rem;min-height:70vh}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.dow{text-align:center;font-size:.875rem;font-weight:600;color:var(--soft);padding:.25rem 0;overflow:hidden}
 .cell{position:relative;display:flex;flex-direction:column;min-height:3.5rem;padding:.25rem .375rem .75rem;background:color-mix(in srgb,var(--g1) 45%,var(--bg));border-radius:4px;text-decoration:none;overflow:hidden;line-height:1.3}.cell:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .cell b{font-size:1.125rem}.cell small{display:none}.cell u{position:absolute;inset:auto 0 0;height:.5rem}.cell.fest{background:var(--turmeric);color:var(--on)}.cell.fest small{color:inherit;font-weight:600;font-size:.75rem}.cell.fest .moon{border-color:var(--on)}.cell u{inset:auto auto .375rem .4375rem;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--g3)}.key .kf{background:var(--turmeric)}.key .kv{background:var(--g3);width:.5rem;height:.5rem;border-radius:50%;vertical-align:.1em}.cell.is{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.moon{display:inline-block;width:.75rem;height:.75rem;border-radius:50%!important;border:1.5px solid var(--ink)}.cell .moon{position:absolute;right:.375rem;top:.5rem}.moon.ama{background:var(--ink)}
+.moon{display:inline-block;width:.75rem;height:.75rem;border-radius:50%!important;border:1.5px solid var(--ink)}.cell .moon{position:absolute;right:.375rem;top:.5rem}
+/* a pale disc for the full moon and a dark one for the new moon, in light and dark */
+.moon.pou{background:#fff6dc}.moon.ama{background:#1a1510}
 
 /* ---- star ---- */
 .combo{position:relative}.combo ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.combo li{padding:.625rem .75rem;cursor:pointer}.combo li.none{cursor:default;color:var(--soft)}.combo li[aria-selected=true],.combo li[data-i]:hover{background:var(--turmeric);color:var(--on)}
@@ -149,7 +159,7 @@ fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:.75rem 0;
   <details><summary data-t="how"></summary>
   <div class="how">
     <p>You can choose between two methods. <b>Traditional</b> places the Sun and Moon by the Surya Siddhanta. Compared with four years of the printed Sringeri Matha Kannada panchanga, about 2,600 tithi and nakshatra times, half are within 6 minutes and nine in ten within about 11. The one month checked from the Bangalore Press almanac (Mallige Panchanga Darshini, January 2023) is also typically within 5 minutes, and at most 16. By the modern method, the same month is typically over 3 hours out. <b>Modern</b> (Drik) uses their true positions in the sky, with the Lahiri ayanamsa. The two can differ by up to about six hours, and sometimes by a day for a festival. Follow the one your family or purohit uses.</p>
-    <p>Each printed panchanga makes its own small corrections. This site has not yet been compared with the Ontikoppal (Mysore) panchanga. Sunrise, eclipses, lagna and the other planets always use modern positions. The day runs from sunrise to sunrise in your city, including daylight saving.</p>
+    <p>Each printed panchanga makes its own small corrections. This site has not yet been compared with the Ontikoppal (Mysore) panchanga. Sunrise, eclipses, lagna and the other planets always use modern positions. The day runs from sunrise to sunrise in your city, including daylight saving. Rahu Kala follows the actual sunrise in your city. Some wall calendars assume sunrise at 6:00, so their times differ.</p>
     <p>A time is never suggested during Rahu Kala, Yamaganda, Durmuhurta, Varjya, Bhadra, or Vyatipata and Vaidhriti yogas. After that it is graded:</p>
     <ul><li><b>Very good</b>: every rule checked here passes.</li><li><b>Good</b>: one small fault.</li><li><b>Fair</b>: two or more small faults.</li><li><b>Ordinary</b>: not a bad period, but a main rule does not suit.</li></ul>
     <p>Everyday work, such as sending an application, has no rule of its own in the texts. It uses the general lists of good stars, days and tithis, and each one that does not suit counts as a small fault. The Today page uses the same rules.</p>
@@ -159,7 +169,7 @@ fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:.75rem 0;
   </div>
   <div class="how" hidden>
     <p>ಎರಡು ಪದ್ಧತಿಗಳಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸಬಹುದು. <b>ಸಾಂಪ್ರದಾಯಿಕ</b>: ಸೂರ್ಯ ಸಿದ್ಧಾಂತದ ಪ್ರಕಾರ. ಶೃಂಗೇರಿ ಮಠದ ನಾಲ್ಕು ವರ್ಷಗಳ ಮುದ್ರಿತ ಕನ್ನಡ ಪಂಚಾಂಗದ ಸುಮಾರು 2,600 ತಿಥಿ, ನಕ್ಷತ್ರ ಸಮಯಗಳೊಂದಿಗೆ ಹೋಲಿಸಿದಾಗ, ಅರ್ಧದಷ್ಟು 6 ನಿಮಿಷದ ಒಳಗೆ, ಹತ್ತರಲ್ಲಿ ಒಂಬತ್ತು ಸುಮಾರು 11 ನಿಮಿಷದ ಒಳಗೆ ಇವೆ. ಬೆಂಗಳೂರು ಪ್ರೆಸ್‌ನ ಮಲ್ಲಿಗೆ ಪಂಚಾಂಗದರ್ಶಿನಿಯ ಒಂದು ತಿಂಗಳನ್ನೂ (ಜನವರಿ 2023) ಹೋಲಿಸಿದ್ದೇವೆ: ವ್ಯತ್ಯಾಸ ಸಾಮಾನ್ಯವಾಗಿ 5 ನಿಮಿಷದ ಒಳಗೆ, ಹೆಚ್ಚೆಂದರೆ 16 ನಿಮಿಷ. ದೃಕ್ ಪದ್ಧತಿಯಲ್ಲಿ ಅದೇ ತಿಂಗಳಿಗೆ ಸಾಮಾನ್ಯವಾಗಿ 3 ಗಂಟೆಗೂ ಹೆಚ್ಚು ವ್ಯತ್ಯಾಸ ಇದೆ. <b>ದೃಕ್</b>: ಆಕಾಶದಲ್ಲಿ ಸೂರ್ಯ ಚಂದ್ರರ ನಿಜ ಸ್ಥಾನಗಳು, ಲಾಹಿರಿ ಅಯನಾಂಶದೊಂದಿಗೆ. ಎರಡಕ್ಕೂ ಸುಮಾರು ಆರು ಗಂಟೆಗಳವರೆಗೆ, ಕೆಲವು ಹಬ್ಬಗಳಿಗೆ ಒಂದು ದಿನ ವ್ಯತ್ಯಾಸ ಬರಬಹುದು. ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಅಥವಾ ಪುರೋಹಿತರು ಪಾಲಿಸುವುದನ್ನು ಆರಿಸಿ.</p>
-    <p>ಪ್ರತಿ ಮುದ್ರಿತ ಪಂಚಾಂಗವೂ ತನ್ನದೇ ಸಣ್ಣ ತಿದ್ದುಪಡಿಗಳನ್ನು ಮಾಡುತ್ತದೆ. ಒಂಟಿಕೊಪ್ಪಲ್ (ಮೈಸೂರು) ಪಂಚಾಂಗದೊಂದಿಗೆ ಇನ್ನೂ ಹೋಲಿಸಿ ನೋಡಿಲ್ಲ. ಸೂರ್ಯೋದಯ, ಗ್ರಹಣ, ಲಗ್ನ, ಇತರ ಗ್ರಹಗಳು ಯಾವಾಗಲೂ ದೃಕ್ ಪ್ರಕಾರ. ದಿನ ಎಂದರೆ ನಿಮ್ಮ ಊರಿನ ಸೂರ್ಯೋದಯದಿಂದ ಮರುದಿನದ ಸೂರ್ಯೋದಯದವರೆಗೆ.</p>
+    <p>ಪ್ರತಿ ಮುದ್ರಿತ ಪಂಚಾಂಗವೂ ತನ್ನದೇ ಸಣ್ಣ ತಿದ್ದುಪಡಿಗಳನ್ನು ಮಾಡುತ್ತದೆ. ಒಂಟಿಕೊಪ್ಪಲ್ (ಮೈಸೂರು) ಪಂಚಾಂಗದೊಂದಿಗೆ ಇನ್ನೂ ಹೋಲಿಸಿ ನೋಡಿಲ್ಲ. ಸೂರ್ಯೋದಯ, ಗ್ರಹಣ, ಲಗ್ನ, ಇತರ ಗ್ರಹಗಳು ಯಾವಾಗಲೂ ದೃಕ್ ಪ್ರಕಾರ. ದಿನ ಎಂದರೆ ನಿಮ್ಮ ಊರಿನ ಸೂರ್ಯೋದಯದಿಂದ ಮರುದಿನದ ಸೂರ್ಯೋದಯದವರೆಗೆ. ರಾಹುಕಾಲ ನಿಮ್ಮ ಊರಿನ ನಿಜ ಸೂರ್ಯೋದಯದ ಪ್ರಕಾರ. ಕೆಲವು ಗೋಡೆ ಕ್ಯಾಲೆಂಡರ್‌ಗಳು ಸೂರ್ಯೋದಯ 6:00 ಎಂದು ಭಾವಿಸುವುದರಿಂದ ಸಮಯ ಬೇರೆ ಇರುತ್ತದೆ.</p>
     <p>ರಾಹುಕಾಲ, ಯಮಗಂಡ, ದುರ್ಮುಹೂರ್ತ, ವರ್ಜ್ಯ, ಭದ್ರಾ, ವ್ಯತೀಪಾತ, ವೈಧೃತಿ ಯೋಗಗಳಲ್ಲಿ ಯಾವ ಸಮಯವನ್ನೂ ಸೂಚಿಸುವುದಿಲ್ಲ. ಉಳಿದ ಸಮಯಗಳನ್ನು ಹೀಗೆ ವಿಂಗಡಿಸುತ್ತದೆ:</p>
     <ul><li><b>ತುಂಬಾ ಒಳ್ಳೆಯದು</b>: ಇಲ್ಲಿ ನೋಡುವ ಎಲ್ಲಾ ನಿಯಮಗಳೂ ಹೊಂದಿವೆ.</li><li><b>ಒಳ್ಳೆಯದು</b>: ಒಂದು ಸಣ್ಣ ದೋಷ ಇದೆ.</li><li><b>ಪರವಾಗಿಲ್ಲ</b>: ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಸಣ್ಣ ದೋಷಗಳಿವೆ.</li><li><b>ಸಾಧಾರಣ</b>: ಕೆಟ್ಟ ಸಮಯವಲ್ಲ, ಆದರೆ ಒಂದು ಮುಖ್ಯ ನಿಯಮ ಹೊಂದುವುದಿಲ್ಲ.</li></ul>
     <p>ಅರ್ಜಿ ಕಳುಹಿಸುವಂಥ ದಿನನಿತ್ಯದ ಕೆಲಸಗಳಿಗೆ ಶಾಸ್ತ್ರದಲ್ಲಿ ಪ್ರತ್ಯೇಕ ನಿಯಮ ಇಲ್ಲ. ಅವುಗಳಿಗೆ ಶುಭ ನಕ್ಷತ್ರ, ವಾರ, ತಿಥಿಗಳ ಸಾಮಾನ್ಯ ಪಟ್ಟಿಗಳನ್ನು ಬಳಸಿ, ಹೊಂದದ ಪ್ರತಿಯೊಂದನ್ನೂ ಒಂದು ಸಣ್ಣ ದೋಷವೆಂದು ಎಣಿಸುತ್ತೇವೆ. ಇಂದು ಪುಟವೂ ಇದೇ ನಿಯಮಗಳನ್ನು ಬಳಸುತ್ತದೆ.</p>
@@ -954,6 +964,7 @@ const SITE = {
   title: ['Kannada panchanga', 'ಕನ್ನಡ ಪಂಚಾಂಗ'],       // after the site name in the browser tab
   description: "Free Kannada panchanga and muhurta finder. Today's panchanga for your city, good times for what you are planning, festival dates and birth star finder. No login, no ads.",
   appDescription: 'Good times by the Kannada panchanga, for your city and birth star',
+  url: 'https://damalcheruvu.github.io/olleya-samaya/', // where it is published; link previews need the full address
   home: ['Bengaluru', 'IN'],                          // the city when nothing better is known
   start: { 'America/Chicago': ['Dallas', 'US'], 'America/New_York': ['Edison', 'US'], 'America/Los_Angeles': ['San Jose', 'US'], 'Europe/London': ['London', 'GB'], 'Australia/Sydney': ['Sydney', 'AU'], 'Australia/Melbourne': ['Melbourne', 'AU'], 'Asia/Dubai': ['Dubai', 'AE'], 'Asia/Singapore': ['Singapore', 'SG'], 'America/Toronto': ['Toronto', 'CA'] },
   popular: [['Bengaluru', 'IN'], ['Mysuru', 'IN'], ['Hubballi', 'IN'], ['Shivamogga', 'IN'], ['Davanagere', 'IN'], ['Belagavi', 'IN'], ['San Jose', 'US'], ['Dallas', 'US'], ['Edison', 'US'], ['London', 'GB'], ['Toronto', 'CA'], ['Sydney', 'AU'], ['Dubai', 'AE'], ['Singapore', 'SG']]
@@ -993,8 +1004,6 @@ const W = (() => {
       eka: ['Ekadashi', 'ಏಕಾದಶಿ'], prad: ['Pradosha', 'ಪ್ರದೋಷ'], san: ['Sankashtahara Chaturthi', 'ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ'], shi: ['Masa Shivaratri', 'ಮಾಸ ಶಿವರಾತ್ರಿ'], pou: ['Hunnime (full moon)', 'ಹುಣ್ಣಿಮೆ'], ama: ['Amavasya', 'ಅಮಾವಾಸ್ಯೆ']
     },
     avoid: { rahu: ['Rahu Kala', 'ರಾಹುಕಾಲ'], yama: ['Yamaganda', 'ಯಮಗಂಡ'], gulika: ['Gulika Kala', 'ಗುಳಿಕಕಾಲ'], durm: ['Durmuhurta', 'ದುರ್ಮುಹೂರ್ತ'], varj: ['Varjya', 'ವರ್ಜ್ಯ'], bhadra: ['Bhadra', 'ಭದ್ರಾ'] },
-    // optional question under Times to avoid, and what it opens; popular wall calendars print one fixed table for the whole year
-    avoidNote: { q: ['Different from your calendar?', 'ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ಗಿಂತ ಬೇರೆಯೇ?'], a: ['Rahu Kala follows the actual sunrise in your city. Many wall calendars assume 6:00.', 'ಇಲ್ಲಿನ ರಾಹುಕಾಲ ನಿಮ್ಮ ಊರಿನ ನಿಜ ಸೂರ್ಯೋದಯದ ಪ್ರಕಾರ. ಅನೇಕ ಗೋಡೆ ಕ್ಯಾಲೆಂಡರ್‌ಗಳು ಸೂರ್ಯೋದಯ 6:00 ಎಂದು ಭಾವಿಸುತ್ತವೆ.'] },
     letters: z('Chu Che Cho La,Li Lu Le Lo,A E U Ea,O Va Vi Vu,Ve Vo Ka Ki,Ku Gha Nga Chha,Ke Ko Ha Hi,Hu He Ho Da,Di Du De Do,Ma Mi Mu Me,Mo Ta Ti Tu,Te To Pa Pi,Pu Sha Na Tha,Pe Po Ra Ri,Ru Re Ro Tha,Thi Thu The Tho,Na Ni Nu Ne,No Ya Yi Yu,Ye Yo Bha Bhi,Bhu Dha Pha Dha,Bhe Bho Ja Ji,Ju Je Jo Kha,Ga Gi Gu Ge,Go Sa Si Su,Se So Da Di,Du Sham Jha Tha,De Do Cha Chi',
       'ಚೂ ಚೇ ಚೋ ಲಾ,ಲೀ ಲೂ ಲೇ ಲೋ,ಆ ಈ ಊ ಏ,ಓ ವಾ ವೀ ವೂ,ವೇ ವೋ ಕಾ ಕೀ,ಕೂ ಘ ಙ ಛ,ಕೇ ಕೋ ಹಾ ಹೀ,ಹೂ ಹೇ ಹೋ ಡಾ,ಡೀ ಡೂ ಡೇ ಡೋ,ಮಾ ಮೀ ಮೂ ಮೇ,ಮೋ ಟಾ ಟೀ ಟೂ,ಟೇ ಟೋ ಪಾ ಪೀ,ಪೂ ಷ ಣ ಠ,ಪೇ ಪೋ ರಾ ರೀ,ರೂ ರೇ ರೋ ತಾ,ತೀ ತೂ ತೇ ತೋ,ನಾ ನೀ ನೂ ನೇ,ನೋ ಯಾ ಯೀ ಯೂ,ಯೇ ಯೋ ಭಾ ಭೀ,ಭೂ ಧಾ ಫಾ ಢಾ,ಭೇ ಭೋ ಜಾ ಜೀ,ಜೂ ಜೇ ಜೋ ಖಾ,ಗಾ ಗೀ ಗೂ ಗೇ,ಗೋ ಸಾ ಸೀ ಸೂ,ಸೇ ಸೋ ದಾ ದೀ,ದೂ ಶಂ ಝ ಥ,ದೇ ದೋ ಚಾ ಚೀ'),
     planets: z('Ravi (Sun),Chandra (Moon),Kuja (Mars),Budha (Mercury),Guru (Jupiter),Shukra (Venus),Shani (Saturn),Rahu,Ketu', 'ರವಿ,ಚಂದ್ರ,ಕುಜ,ಬುಧ,ಗುರು,ಶುಕ್ರ,ಶನಿ,ರಾಹು,ಕೇತು'),
@@ -1326,15 +1335,17 @@ async function showDay(date, id) {
   // in the evening, look on to midnight so the list agrees with "Right now"
   const G = actOf('other'), end = isToday && now > E.zoned(date, 20 * 60, S.city.tz) ? 1440 : DAY_END, list = E.plan(date, S.city, G, S.people, opt(null, end));
   const show = goodOf(list, isToday ? now : 0), bad = badOf(d), around = isToday ? E.plan(date, S.city, G, S.people, opt(0, 2160)) : [];
-  const guli = d.avoid.find(a => a.id === 'gulika'), first = l => l[0], T = first(d.tithi), N = first(d.nak);
+  // after midnight the last panchangam day is still running, so show what is running now, not what the coming sunrise will have
+  const D = isToday && now < d.rise ? { ...d, rise: now, tithi: E.spans('tithi', now, d.next), nak: E.spans('nak', now, d.next), rashi: E.spans('rashi', now, d.next) } : d;
+  const guli = d.avoid.find(a => a.id === 'gulika'), T = D.tithi[0], N = D.nak[0];
   const fact = (l, v, e) => `<div><dt>${l}</dt><dd>${v}${e ? `<small>${e}</small>` : ''}</dd></div>`, till = (x, l, nm) => x.e < d.next ? `${until(timeOn(x.e, date))}${l[1] ? `, ${t('then')} ${nm(l[1].i)}` : ''}` : t('allDayL');
   out.innerHTML = `${nav}${isToday && S.from === 'guess' ? `<p class="guess">${say('from', esc(cityShort(S.city)))} <button type="button" class="link" data-city-open>${t('notThere')}</button></p>` : ''}<p id="festNow" class="festnow" hidden></p>
     <div class="cols"><div class="stack">${id ? actCard(date, id, isToday) : ''}${isToday && !id ? nowHtml(around) : ''}
-      <dl class="facts">${fact(t('tithiL'), tithiName(T.i), till(T, d.tithi, tithiName))}${fact(t('starL'), w(W.stars, N.i), till(N, d.nak, i => w(W.stars, i)))}${fact(t('riseL'), time(d.rise))}${fact(t('setL'), time(d.set))}</dl>
+      <dl class="facts">${fact(t('tithiL'), tithiName(T.i), till(T, D.tithi, tithiName))}${fact(t('starL'), w(W.stars, N.i), till(N, D.nak, i => w(W.stars, i)))}${fact(t('riseL'), time(d.rise))}${fact(t('setL'), time(d.set))}</dl>
       ${forWhom()}<section class="times"><div><div class="rule head"><h2 class="ok">${t(isToday ? 'goodLeft' : 'goodTimes')}</h2>${waIcon(dayMessage(d, []), t(isToday ? 'sendToday' : 'sendDay'), 'send')}</div>${show.length ? `<ul class="wins">${show.map(x => `<li><span>${range(x.s, x.e)}</span> ${grade(x.grade)}</li>`).join('')}</ul>` : `<p class="msg">${t(isToday ? 'noneToday' : 'none')}</p>`}</div>
-      <div><h2 class="rule bad">${t('avoidT')}</h2><ul class="wins">${bad.map(a => `<li${isToday && a.e < now ? ' class="past"' : ''}><span>${rangeOn(a.s, a.e, date)}</span> <small>${a.names.join(', ')}</small></li>`).join('')}</ul>${W.avoidNote ? `<details><summary>${W.avoidNote.q[S.lang]}</summary><p class="msg">${W.avoidNote.a[S.lang]}</p></details>` : ''}</div></section>${strip(d, list, isToday)}</div>
+      <div><h2 class="rule bad">${t('avoidT')}</h2><ul class="wins">${bad.map(a => `<li${isToday && a.e < now ? ' class="past"' : ''}><span>${rangeOn(a.s, a.e, date)}</span> <small>${a.names.join(', ')}</small></li>`).join('')}</ul></div></section>${strip(d, list, isToday)}</div>
     <div class="stack"><section class="plan"><h2>${t('planT')}</h2><div class="chips">${['apply', 'interview', 'job', 'vehicle', 'gruha', 'travel'].map(a => `<a href="#find/${a}">${actName(a)}</a>`).join('')}<a href="#find">${t('moreActs')}</a></div></section>
-      ${personal(d)}<section id="soon"></section></div></div>
+      ${personal(D)}<section id="soon"></section></div></div>
     <details class="full"><summary>${t('fullP')}</summary>${table([row(t('year'), w(W.years, d.masa.samvatsara)), row(t('month'), masaName(d.masa)), row(t('tithi'), limb(d, d.tithi, tithiName)), row(t('star'), limb(d, d.nak, i => w(W.stars, i))), row(t('yoga'), limb(d, d.yoga, i => w(W.yogas, i))), row(t('karana'), limb(d, d.karana, karName)), row(t('moon'), limb(d, d.rashi, i => w(W.rashis, i))),
       d.amrita.length && row(t('amrita'), d.amrita.map(a => rangeOn(a.s, a.e, date)).join('<br>')), d.abhijit && row(t('abhijit'), range(d.abhijit.s, d.abhijit.e)), row(W.avoid.gulika[S.lang], range(guli.s, guli.e))])}</details>`;
   await pause(); if (mine !== run) return;
