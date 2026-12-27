@@ -77,7 +77,7 @@ main.wrap{padding-top:1rem;padding-bottom:2.5rem;min-height:70vh}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:.875rem 1.25rem;margin:0}.facts dt{color:var(--soft);font-size:.9375rem}.facts dd{margin:0;font-size:1.25rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.facts small{display:block;line-height:1.45}
 .times{display:grid;gap:1.25rem 2rem}.past{opacity:.6}
 .pyes{color:var(--green)}.pweak{color:var(--amber)}.pno{color:var(--red)}
-.fests{list-style:none;margin:0;padding:0}.fests li{display:grid;grid-template-columns:7.25rem 1fr;gap:.75rem;padding:.4375rem 0;border-bottom:1px solid var(--line)}.fests a{font-weight:400}
+.fests{list-style:none;margin:0;padding:0}.fests li{display:grid;grid-template-columns:7.25rem 1fr;gap:.75rem;padding:.4375rem 0;border-bottom:1px solid var(--line)}.fests a{font-weight:400}.fests small,.festnow small{display:block;font-weight:400;color:var(--soft);font-size:.9375rem}.festnow small{color:inherit}.sis{margin-top:.75rem}
 .whose{margin:0}.seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;max-width:40rem;margin:.75rem 0}.seg button{min-height:3rem;border:1.5px solid var(--line);border-radius:6px;background:none;font-weight:600;padding:.375rem .5rem;line-height:1.3}.seg [aria-pressed=true]{border-color:var(--ink);background:var(--turmeric);color:var(--on)}
 .yr section{margin-bottom:1.25rem}
 .big{font-size:clamp(2rem,9vw,3.5rem);font-weight:800;line-height:1.12;margin:.125rem 0 .25rem;font-variant-numeric:tabular-nums;text-wrap:balance}h2.big:lang(kn),:lang(kn) h2.big{line-height:1.45}
@@ -141,6 +141,7 @@ fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:.75rem 0;
 }
 
 #basis{margin-top:2rem;padding-top:.75rem;border-top:1px solid var(--line)}#basis summary u{text-underline-offset:.2em;margin-left:.375rem}#basis summary{font-weight:400}#basis summary u{font-weight:600}
+.ug{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1rem;margin:.75rem 0;padding:.75rem 1rem;background:var(--tint);border-radius:8px;max-width:44rem}.ug dt{font-size:.9375rem;color:var(--soft)}.ug dd{margin:0;font-size:1.5rem;font-weight:800;line-height:1.3}.ugt td,.ugt tr:first-child th{text-align:center}.ugt{font-size:.9375rem}.ugt tr:first-child th{font-size:.75rem;width:auto;padding-inline:.125rem;overflow-wrap:normal;word-break:normal}.ugt th{width:auto}.ugt .cur{background:var(--tint)}
 .gist{margin:.75rem 0 .25rem;padding:.75rem 1rem;background:var(--tint);border-radius:8px;max-width:44rem}.gist>p:first-child{font-size:1.5rem;font-weight:800;line-height:1.3}.gist .pmid{color:var(--ink)}.hs{white-space:nowrap}.morep{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
 .methods{display:grid;gap:.75rem;margin:1rem 0}
 .methods button{display:grid;gap:.25rem;align-content:start;padding:.875rem 1rem;text-align:left;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:.5rem;cursor:pointer}
@@ -193,6 +194,7 @@ fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:.75rem 0;
     <p>ಲಾಗಿನ್, ಜಾಹೀರಾತು, ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ. ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಬಳಸುತ್ತದೆ. ಊರು, ನಕ್ಷತ್ರಗಳು, ಭಾಷೆ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ. ನೀವು ಜಾತಕ ಉಳಿಸಿದರೆ ಮಾತ್ರ ಹುಟ್ಟಿದ ವಿವರಗಳು ಉಳಿಯುತ್ತವೆ. ಊರುಗಳ ಹೆಸರು: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>
   </div>
   <div id="rules"></div></details>
+  <p class="sis">Telugu panchangam: <a lang="te" href="https://damalcheruvu.github.io/manchi-samayam/">మంచి సమయం (Manchi Samayam)</a></p>
 </div></footer>
 <dialog id="cityDlg" aria-labelledby="cityT"><div id="cityBody"></div><form method="dialog"><button class="go" data-t="done"></button></form></dialog>
 <script>/*
@@ -1002,7 +1004,23 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     return n && x.s + (x.e - x.s) / 2 > POINT.mid(d) && x.e > n.rise + (n.set - n.rise) * .875 ? n.date : date;
   }
 
-  return { setRegion, setMethod, getMethod, using, festivals, starNear, day, dayAt, plan, windows, birth, planets, transits, gochara, dashas, starLord, starOf, tithiDay, spans, zoned, dateIn, addDays, weekday, tara, rashisOf, lagnas, isVishti, moudhyam, at, parts, MIN, DAY };
+  /** Aadayam, vyayam, rajapujyam and avamanam for a rashi, as Telugu panchangams print them for the year that begins at Ugadi.
+      Income counts the Ashtottari years of the rashi's lord and of the year's king (the lord of the weekday of Ugadi); respect counts the
+      rashi's number and the king's. x3 +5, divided by 15 or 7: the remainder is the first figure, and the quotient treated the same way the
+      second. When nothing remains, panchangams differ on the quotient for avamanam, so both are given. Always by the traditional method
+      and Hyderabad, so the figures are the same for everyone. test.js compares it with printed tables for five years. */
+  const YEARS_OF = [6, 15, 8, 17, 19, 21, 10], LORD_DAY = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4], ugadis = {};
+  const ugadiOf = y => ugadis[y] || (ugadis[y] = using('surya', () => festivals(`${y}-03-01`, `${y}-04-30`, { lat: 17.385, lon: 78.4867, tz: 'Asia/Kolkata' }).find(f => f.id === 'ugadi').date));
+  function ugadiFigures(date) {
+    let y = +date.slice(0, 4); if (date < ugadiOf(y)) y--;
+    const king = YEARS_OF[weekday(ugadiOf(y))], step = (z, m) => (z * 3 + 5) % m || m;
+    return { from: ugadiOf(y), next: ugadiOf(y + 1), samvatsara: mod(y - 1987, 60), rashis: LORD_DAY.map((l, r) => {
+      const a = (YEARS_OF[l] + king) * 3 + 5, b = (r + 1 + king) * 3 + 5, k = Math.floor(b / 7);
+      return { income: a % 15 || 15, expense: step(Math.floor(a / 15), 15), respect: b % 7 || 7, disrespect: b % 7 ? [step(k, 7)] : [step(k, 7), step(k - 1, 7)] };
+    }) };
+  }
+
+  return { setRegion, setMethod, getMethod, using, festivals, ugadiFigures, starNear, day, dayAt, plan, windows, birth, planets, transits, gochara, dashas, starLord, starOf, tithiDay, spans, zoned, dateIn, addDays, weekday, tara, rashisOf, lagnas, isVishti, moudhyam, at, parts, MIN, DAY };
 });
 
 /* Finds a town or village by name: typed in English, Telugu or Kannada letters, with everyday misspellings.
@@ -1083,6 +1101,8 @@ const SITE = {
   home: ['Bengaluru', 'IN'],                          // the city when nothing better is known
   start: { 'America/Chicago': ['Dallas', 'US'], 'America/New_York': ['Edison', 'US'], 'America/Los_Angeles': ['San Jose', 'US'], 'Europe/London': ['London', 'GB'], 'Australia/Sydney': ['Sydney', 'AU'], 'Australia/Melbourne': ['Melbourne', 'AU'], 'Asia/Dubai': ['Dubai', 'AE'], 'Asia/Singapore': ['Singapore', 'SG'], 'America/Toronto': ['Toronto', 'CA'] },
   states: ['Karnataka'],                              // every village of these can be found by name; elsewhere in src/places.txt, only the towns
+  figures: false,                                     // the Ugadi figures are checked against Telugu panchangams only
+  sister: ['Telugu panchangam', 'మంచి సమయం (Manchi Samayam)', 'te', 'https://damalcheruvu.github.io/manchi-samayam/'],
   popular: [['Bengaluru', 'IN'], ['Mysuru', 'IN'], ['Hubballi', 'IN'], ['Shivamogga', 'IN'], ['Davanagere', 'IN'], ['Belagavi', 'IN'], ['San Jose', 'US'], ['Dallas', 'US'], ['Edison', 'US'], ['London', 'GB'], ['Toronto', 'CA'], ['Sydney', 'AU'], ['Dubai', 'AE'], ['Singapore', 'SG']]
 };
 if (typeof module === 'object' && module.exports) module.exports = SITE;
@@ -1176,7 +1196,49 @@ const W = (() => {
       ['Expenses and foreign travel', 'ಖರ್ಚು, ವಿದೇಶ ಪ್ರಯಾಣ']],
     deities: z('Ashwini Devatas,Yama,Agni,Brahma,Chandra,Rudra,Aditi,Brihaspati,Sarpas (Nagas),Pitru Devatas,Bhaga,Aryama,Savita (Surya),Tvashta (Vishvakarma),Vayu,Indra and Agni,Mitra,Indra,Nirruti,Apah (the waters),Vishve Devas,Vishnu,Ashta Vasus,Varuna,Ajaikapada,Ahirbudhnya,Pusha', 'ಅಶ್ವಿನೀ ದೇವತೆಗಳು,ಯಮ,ಅಗ್ನಿ,ಬ್ರಹ್ಮ,ಚಂದ್ರ,ರುದ್ರ,ಅದಿತಿ,ಬೃಹಸ್ಪತಿ,ಸರ್ಪಗಳು,ಪಿತೃ ದೇವತೆಗಳು,ಭಗ,ಅರ್ಯಮ,ಸವಿತೃ (ಸೂರ್ಯ),ತ್ವಷ್ಟೃ (ವಿಶ್ವಕರ್ಮ),ವಾಯು,ಇಂದ್ರಾಗ್ನಿ,ಮಿತ್ರ,ಇಂದ್ರ,ನಿರೃತಿ,ಜಲ,ವಿಶ್ವೇದೇವತೆಗಳು,ವಿಷ್ಣು,ಅಷ್ಟ ವಸುಗಳು,ವರುಣ,ಅಜೈಕಪಾದ,ಅಹಿರ್ಬುಧ್ನ್ಯ,ಪೂಷ'),
     // sentences with something filled in: [English, Kannada]
+    // one plain line on what each festival or vratam is
+    about: {
+      sankranti: ['The Sun enters Makara. The harvest festival. Ellu-bella and sugarcane are shared.', 'ಸೂರ್ಯ ಮಕರ ರಾಶಿಗೆ ಬರುವ ದಿನ. ಸುಗ್ಗಿ ಹಬ್ಬ. ಎಳ್ಳು ಬೆಲ್ಲ, ಕಬ್ಬು ಹಂಚುತ್ತಾರೆ.'],
+      vasanta: ['Saraswati puja. Many children write their first letters today.', 'ಸರಸ್ವತಿ ಪೂಜೆ. ಅನೇಕ ಮಕ್ಕಳಿಗೆ ಇಂದು ಅಕ್ಷರಾಭ್ಯಾಸ ಮಾಡಿಸುತ್ತಾರೆ.'],
+      ratha: ['The Sun god\'s festival. A head bath at dawn with ekka leaves.', 'ಸೂರ್ಯ ದೇವರ ಹಬ್ಬ. ಮುಂಜಾನೆ ಎಕ್ಕದ ಎಲೆಗಳೊಂದಿಗೆ ತಲೆಸ್ನಾನ.'],
+      shivaratri: ['The great night of Shiva. Fasting, abhisheka and staying awake all night.', 'ಶಿವನಿಗೆ ಪ್ರಿಯವಾದ ರಾತ್ರಿ. ಉಪವಾಸ, ಅಭಿಷೇಕ, ರಾತ್ರಿ ಜಾಗರಣೆ.'],
+      kama: ['A bonfire on the evening before Holi, for Shiva burning Kama.', 'ಹೋಳಿಯ ಹಿಂದಿನ ಸಂಜೆ ಬೆಂಕಿ. ಶಿವನು ಕಾಮನನ್ನು ದಹಿಸಿದ ಕಥೆಯ ನೆನಪು.'],
+      holi: ['The festival of colours.', 'ಬಣ್ಣಗಳ ಹಬ್ಬ.'],
+      ugadi: ['Kannada New Year. Bevu-bella, and hearing the panchanga for the year.', 'ಹೊಸ ವರ್ಷದ ಮೊದಲ ದಿನ. ಬೇವು ಬೆಲ್ಲ, ಪಂಚಾಂಗ ಶ್ರವಣ.'],
+      rama: ['The birth of Rama. Panaka and kosambari are shared.', 'ಶ್ರೀರಾಮ ಹುಟ್ಟಿದ ದಿನ. ಪಾನಕ, ಕೋಸಂಬರಿ ಹಂಚುತ್ತಾರೆ.'],
+      akshaya: ['Held to be a good day for giving, and for starting or buying something new.', 'ದಾನಕ್ಕೆ, ಹೊಸ ಕೆಲಸಕ್ಕೆ, ಖರೀದಿಗೆ ಒಳ್ಳೆಯ ದಿನ ಎಂದು ನಂಬಿಕೆ.'],
+      narasimha: ['The day Vishnu came as Narasimha to save Prahlada. Puja is in the evening.', 'ಪ್ರಹ್ಲಾದನನ್ನು ಕಾಪಾಡಲು ವಿಷ್ಣು ನರಸಿಂಹನಾಗಿ ಬಂದ ದಿನ. ಸಂಜೆ ಪೂಜೆ.'],
+      toli: ['The first big fast of the festival season. Vishnu begins his four-month sleep.', 'ಹಬ್ಬಗಳ ಕಾಲದ ಮೊದಲ ದೊಡ್ಡ ಉಪವಾಸ. ವಿಷ್ಣುವಿನ ನಾಲ್ಕು ತಿಂಗಳ ಯೋಗನಿದ್ರೆ ಆರಂಭ.'],
+      guru: ['A day to honour teachers. The birth of the sage Vyasa.', 'ಗುರುಗಳನ್ನು ಪೂಜಿಸುವ ದಿನ. ವ್ಯಾಸ ಮಹರ್ಷಿ ಜಯಂತಿ.'],
+      bhima: ['Women pray to Shiva and Parvati for their husbands and brothers.', 'ಪತಿ, ಸಹೋದರರ ಒಳಿತಿಗಾಗಿ ಮಹಿಳೆಯರು ಶಿವ ಪಾರ್ವತಿಯರನ್ನು ಪೂಜಿಸುತ್ತಾರೆ.'],
+      nagapanchami: ['Milk and prayers to the serpent gods for the family\'s safety.', 'ಕುಟುಂಬದ ಕ್ಷೇಮಕ್ಕಾಗಿ ನಾಗದೇವರಿಗೆ ಹಾಲೆರೆದು ಪೂಜೆ.'],
+      varalakshmi: ['Married women worship Lakshmi for the family\'s wellbeing.', 'ಕುಟುಂಬದ ಕ್ಷೇಮಕ್ಕಾಗಿ ಮುತ್ತೈದೆಯರು ಮಾಡುವ ಲಕ್ಷ್ಮಿ ಪೂಜೆ.'],
+      rakhi: ['Sisters tie a rakhi on their brothers.', 'ಸಹೋದರಿಯರು ಸಹೋದರರಿಗೆ ರಾಖಿ ಕಟ್ಟುತ್ತಾರೆ.'],
+      krishna: ['The birth of Krishna. Fasting, and sweets and chakkuli for the baby Krishna.', 'ಶ್ರೀಕೃಷ್ಣ ಹುಟ್ಟಿದ ದಿನ. ಉಪವಾಸ, ಬಾಲಕೃಷ್ಣನಿಗೆ ಸಿಹಿ ತಿಂಡಿ, ಚಕ್ಕುಲಿ.'],
+      gowri: ['Gowri comes home a day before her son Ganesha. Women give each other bagina.', 'ಮಗ ಗಣೇಶನಿಗಿಂತ ಒಂದು ದಿನ ಮೊದಲು ಗೌರಿ ಮನೆಗೆ ಬರುವ ದಿನ. ಮಹಿಳೆಯರು ಬಾಗಿನ ಕೊಡುತ್ತಾರೆ.'],
+      vinayaka: ['Ganesha\'s festival. A clay idol, garike grass, modaka and kadubu.', 'ಗಣೇಶನ ಹಬ್ಬ. ಮಣ್ಣಿನ ಮೂರ್ತಿ, ಗರಿಕೆ, ಮೋದಕ, ಕಡುಬು.'],
+      ananta: ['Vishnu is worshipped as Ananta, and a thread with 14 knots is tied.', 'ಅನಂತನ ರೂಪದಲ್ಲಿ ವಿಷ್ಣು ಪೂಜೆ. 14 ಗಂಟುಗಳ ದಾರ ಕಟ್ಟಿಕೊಳ್ಳುತ್ತಾರೆ.'],
+      mahalaya: ['The day to remember all ancestors, at the end of Pitru Paksha.', 'ಪಿತೃ ಪಕ್ಷದ ಕೊನೆಯ ದಿನ. ಎಲ್ಲಾ ಹಿರಿಯರನ್ನು ಸ್ಮರಿಸುವ ದಿನ.'],
+      navaratri: ['Nine nights of worship of the goddess begin. Homes set out the Dasara dolls.', 'ದೇವಿಯನ್ನು ಒಂಬತ್ತು ರಾತ್ರಿ ಪೂಜಿಸುವ ಉತ್ಸವ ಆರಂಭ. ಮನೆಗಳಲ್ಲಿ ದಸರಾ ಗೊಂಬೆ ಕೂರಿಸುತ್ತಾರೆ.'],
+      ashtami: ['The eighth day of Navaratri, for Durga.', 'ನವರಾತ್ರಿಯ ಎಂಟನೇ ದಿನ, ದುರ್ಗಾ ಪೂಜೆ.'],
+      navami: ['The ninth day. Ayudha puja for tools, books and vehicles.', 'ಒಂಬತ್ತನೇ ದಿನ. ಉಪಕರಣ, ಪುಸ್ತಕ, ವಾಹನಗಳಿಗೆ ಆಯುಧ ಪೂಜೆ.'],
+      dasara: ['The victory of the goddess over Mahishasura. The Mysuru procession, banni leaves, and a day to begin new things.', 'ಮಹಿಷಾಸುರನ ಮೇಲೆ ದೇವಿಯ ವಿಜಯ. ಮೈಸೂರು ಜಂಬೂ ಸವಾರಿ, ಬನ್ನಿ ಹಂಚಿಕೆ, ಹೊಸ ಕೆಲಸಕ್ಕೆ ಒಳ್ಳೆಯ ದಿನ.'],
+      naraka: ['The end of Narakasura. An oil bath before dawn.', 'ನರಕಾಸುರನ ವಧೆ. ಮುಂಜಾನೆ ಎಣ್ಣೆ ಸ್ನಾನ.'],
+      diwali: ['The new moon of the festival of lamps. Lakshmi puja in the evening.', 'ದೀಪಗಳ ಹಬ್ಬದ ಅಮಾವಾಸ್ಯೆ. ಸಂಜೆ ಲಕ್ಷ್ಮಿ ಪೂಜೆ.'],
+      bali: ['King Bali is welcomed back with lamps. Many also worship cows.', 'ಬಲಿ ಚಕ್ರವರ್ತಿಯನ್ನು ದೀಪಗಳಿಂದ ಸ್ವಾಗತಿಸುವ ದಿನ. ಅನೇಕರು ಗೋಪೂಜೆ ಮಾಡುತ್ತಾರೆ.'],
+      tulasi: ['The wedding of Tulasi and Vishnu, with lamps around the tulasi plant.', 'ತುಳಸಿ ಮತ್ತು ವಿಷ್ಣುವಿನ ವಿವಾಹ. ತುಳಸಿ ಕಟ್ಟೆಯ ಸುತ್ತ ದೀಪಗಳು.'],
+      kartika: ['Lamps are lit in the evening at temples and at home.', 'ಸಂಜೆ ದೇವಸ್ಥಾನ ಮತ್ತು ಮನೆಯಲ್ಲಿ ದೀಪ ಹಚ್ಚುತ್ತಾರೆ.'],
+      subrahmanya: ['Puja to Subrahmanya and the serpent gods.', 'ಸುಬ್ರಹ್ಮಣ್ಯ ಸ್ವಾಮಿ ಮತ್ತು ನಾಗದೇವರ ಪೂಜೆ.'],
+      mukkoti: ['Vishnu temples open the Vaikuntha door. A fasting day.', 'ವಿಷ್ಣು ದೇವಸ್ಥಾನಗಳಲ್ಲಿ ವೈಕುಂಠ ದ್ವಾರ ದರ್ಶನ. ಉಪವಾಸ.'],
+      eka: ['A fasting day for Vishnu, twice a month.', 'ವಿಷ್ಣುವಿಗಾಗಿ ಉಪವಾಸ, ತಿಂಗಳಿಗೆ ಎರಡು ಬಾರಿ.'],
+      prad: ['Evening prayers to Shiva, twice a month.', 'ಸಂಜೆ ಶಿವ ಪೂಜೆ, ತಿಂಗಳಿಗೆ ಎರಡು ಬಾರಿ.'],
+      san: ['A fast for Ganesha, ended after moonrise.', 'ಗಣೇಶನಿಗಾಗಿ ಉಪವಾಸ, ಚಂದ್ರೋದಯದ ನಂತರ ಮುಗಿಸುತ್ತಾರೆ.'],
+      shi: ['The monthly night of Shiva.', 'ಪ್ರತಿ ತಿಂಗಳು ಬರುವ ಶಿವರಾತ್ರಿ.'],
+      pou: ['Full moon. Many do Satyanarayana puja.', 'ಪೂರ್ಣ ಚಂದ್ರ. ಅನೇಕರು ಸತ್ಯನಾರಾಯಣ ಪೂಜೆ ಮಾಡುತ್ತಾರೆ.'],
+      ama: ['New moon. A day for ancestors. Many avoid starting new work.', 'ಚಂದ್ರ ಕಾಣದ ದಿನ. ಹಿರಿಯರಿಗೆ ತರ್ಪಣ. ಅನೇಕರು ಹೊಸ ಕೆಲಸ ಆರಂಭಿಸುವುದಿಲ್ಲ.']
+    },
     say: {
+      inDays: n => [`in ${n} days`, `ಇನ್ನು ${n} ದಿನ`], ugT: (y, d) => [`${y} year, until ${d}`, `${y} ಸಂವತ್ಸರ, ${d} ವರೆಗೆ`], ugNx: (y, d) => [`${y} year, from ${d}`, `${y} ಸಂವತ್ಸರ, ${d} ರಿಂದ`],
       fromR: n => [`house ${n} from your rashi`, `ರಾಶಿಯಿಂದ ${n}ನೇ ಮನೆ`], sumNext: (d, x) => [`From ${d}: ${x}`, `${d} ರಿಂದ: ${x}`], sumFrom: r => [`From Shani and Guru, for ${r} rashi`, `ಶನಿ, ಗುರು ಸ್ಥಾನಗಳ ಪ್ರಕಾರ, ${r} ರಾಶಿಗೆ`],
       ifRashi: r => [`If the rashi is ${r}`, `${r} ರಾಶಿಯಾದರೆ`],
       linked: x => [`Traditionally linked with ${x}.`, `ಸಂಪ್ರದಾಯದ ಪ್ರಕಾರ ಇವುಗಳಿಗೆ ಸಂಬಂಧಿಸಿದ ಕಾಲ: ${x}.`], mahaT: p => [`${p} main period (mahadasha)`, `${p} ಮಹಾದಶೆ`], antarT: p => [`${p} sub-period (antardasha)`, `${p} ಅಂತರ್ದಶೆ`], begins: x => [`${x} begins`, `${x} ಆರಂಭ`], sadeTo: d => [`Sade Sati runs until ${d}.`, `ಸಾಡೇಸಾತಿ ${d} ವರೆಗೆ.`],
@@ -1251,6 +1313,7 @@ const W = (() => {
       cal: ['Add to calendar', 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ'], wa: ['Send on WhatsApp', 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ'],
       // calendar
       prevM: ['Previous month', 'ಹಿಂದಿನ ತಿಂಗಳು'], nextM: ['Next month', 'ಮುಂದಿನ ತಿಂಗಳು'], festT: ['Festivals this month', 'ಈ ತಿಂಗಳ ಹಬ್ಬಗಳು'], vratT: ['Vratas this month', 'ಈ ತಿಂಗಳ ವ್ರತಗಳು'], noFest: ['No major festival this month.', 'ಈ ತಿಂಗಳು ಮುಖ್ಯ ಹಬ್ಬ ಇಲ್ಲ.'], festK: ['Festival', 'ಹಬ್ಬ'], vratK: ['Vrata', 'ವ್ರತ'], allYear: ['All festivals in', 'ಎಲ್ಲಾ ಹಬ್ಬಗಳು:'], festOf: ['Festivals in', 'ಹಬ್ಬಗಳು'], addAll: ['Add all to my calendar', 'ಎಲ್ಲವನ್ನೂ ನನ್ನ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ'], backCal: ['Month view', 'ತಿಂಗಳ ನೋಟ'],
+      coming: ['Coming festivals', 'ಮುಂಬರುವ ಹಬ್ಬಗಳು'], vrat30: ['Vratas in the next 30 days', 'ಮುಂದಿನ 30 ದಿನಗಳ ವ್ರತಗಳು'], ugIn: ['Income (adaya)', 'ಆದಾಯ'], ugOut: ['Expense (vyaya)', 'ವ್ಯಯ'], ugRes: ['Respect (rajapujya)', 'ರಾಜಪೂಜ್ಯ'], ugDis: ['Disrespect (avamana)', 'ಅವಮಾನ'], ugAll: ['All 12 rashis', 'ಎಲ್ಲಾ ರಾಶಿಗಳು'], ugN: ['The same for everyone of this rashi. A custom, not a forecast of your money.', 'ಈ ರಾಶಿಯ ಎಲ್ಲರಿಗೂ ಒಂದೇ. ಇದು ಆಚಾರ, ಭವಿಷ್ಯವಲ್ಲ.'], ugM: ['Worked out from the rashi and the weekday of Ugadi. Where two figures are shown, panchangas differ.', 'ರಾಶಿ ಮತ್ತು ಯುಗಾದಿಯ ವಾರದಿಂದ ಲೆಕ್ಕ ಹಾಕಿದವು. ಎರಡು ಅಂಕಿ ಇದ್ದರೆ ಪಂಚಾಂಗಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಇದೆ.'],
       festNote: ['Dates are worked out for your city, so they can be a day different from India. Temples and families sometimes keep a different day.', 'ದಿನಾಂಕಗಳು ನಿಮ್ಮ ಊರಿಗೆ ಲೆಕ್ಕ ಹಾಕಿದವು, ಆದ್ದರಿಂದ ಭಾರತಕ್ಕಿಂತ ಒಂದು ದಿನ ವ್ಯತ್ಯಾಸ ಇರಬಹುದು. ದೇವಸ್ಥಾನ, ಮನೆಯ ಆಚಾರದಂತೆಯೂ ದಿನ ಬದಲಾಗಬಹುದು.'],
       starDays: ['Days to note', 'ಗಮನಿಸಬೇಕಾದ ದಿನಗಳು'], janmaD: ['Birth star runs (Janma nakshatra)', 'ಜನ್ಮ ನಕ್ಷತ್ರ'], ashtama: ['Days to go easy (Chandrashtama)', 'ಚಂದ್ರಾಷ್ಟಮ'],
       // my star
@@ -1578,7 +1641,7 @@ async function showDay(date, id) {
   if ($('#nextG')) { const x = await nextGood(date, mine); if (mine !== run) return; if (x) $('#nextG').outerHTML = x; await pause(); if (mine !== run) return; }
   const F = festivals(date, E.addDays(date, 45), S.city), here = F.filter(f => f.date === date), next = F.filter(f => f.date > date);
   $('#send').href = waLink(dayMessage(d, here));
-  if (here.length) { $('#festNow').innerHTML = here.map(f => `<strong>${fest(f.id)}</strong>`).join(', '); $('#festNow').hidden = false; }
+  if (here.length) { $('#festNow').innerHTML = here.map(f => `<strong>${fest(f.id)}</strong>`).join(', ') + here.map(f => `<small>${w(W.about, f.id)}</small>`).join(''); $('#festNow').hidden = false; }
   const up = [...next.filter(f => f.yearly).slice(0, 3), ...next.filter(f => !f.yearly).slice(0, 3)].sort((a, b) => a.date < b.date ? -1 : 1);
   $('#soon').innerHTML = `<h2 class="rule">${t('soon')}</h2><ul class="fests">${up.map(festRow).join('')}</ul><p class="acts"><a href="#calendar">${t('seeCal')}</a></p>`;
 }
@@ -1632,8 +1695,13 @@ async function search() {
   draw();
 }
 
-// Calendar: festivals and vratams for the city, month by month or for the whole year
+// Calendar: what is coming, then festivals and vratams for the city, month by month or for the whole year
 const listOf = l => `<ul class="fests">${l.map(f => `<li><a href="#day/${f.date}">${dayShort(f.date)}</a><strong>${fest(f.id)}</strong></li>`).join('')}</ul>`;
+/** The same with a line on what each one is, given once for those that repeat, and how long there is to go. */
+function listAbout(l, near) {
+  const said = new Set(), days = d => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);
+  return `<ul class="fests">${l.map(f => { const first = !said.has(f.id), n = days(f.date); said.add(f.id); return `<li><div><a href="#day/${f.date}">${near ? dayNear(f.date) : dayShort(f.date)}</a>${near && n > 1 ? `<small>${say('inDays', n)}</small>` : ''}</div><div><strong>${fest(f.id)}</strong>${first ? `<small>${w(W.about, f.id)}</small>` : ''}</div></li>`; }).join('')}</ul>`;
+}
 async function showMonth(ym) {
   const mine = ++run, out = $('#out'), first = ym + '-01', [y, m] = ym.split('-').map(Number), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), now = today();
   const shift = k => new Date(Date.UTC(y, m - 1 + k, 1)).toISOString().slice(0, 7), lastD = E.addDays(first, n - 1), F = festivals(first, lastD, S.city), big = F.filter(f => f.yearly), small = F.filter(f => !f.yearly);
@@ -1641,13 +1709,17 @@ async function showMonth(ym) {
   const masas = [...new Set(days.filter(q => q.d).map(q => masaName(q.d.masa)))].join(', '), a = E.zoned(first, 0, S.city.tz), b = E.zoned(E.addDays(first, n), 0, S.city.tz), inM = x => x.e > a && x.s < b;
   const li = (l, s) => `<li><strong>${l}</strong><span>${whenLong(s.s, s.e)}</span></li>`;
   const stars = who().map(p => { const R = E.rashisOf(p); return `<ul class="spans">${E.spans('nak', a, b).filter(x => x.i === p.star && inM(x)).map(x => li(t('janmaD'), x)).join('')}${E.spans('rashi', a, b).filter(x => inM(x) && R.some(r => (x.i - r + 12) % 12 === 7)).map(x => li(t('ashtama'), x)).join('')}</ul>`; }).join('');
-  out.innerHTML = `<h1 class="vh">${t('navCal')}</h1><div class="stepper"><a class="step" href="#calendar/${shift(-1)}" aria-label="${t('prevM')}">${icon('left')}</a><h2 class="when"><strong>${dateFmt(first, { month: 'long', year: 'numeric' })}</strong><span>${masas}</span></h2><a class="step" href="#calendar/${shift(1)}" aria-label="${t('nextM')}">${icon('right')}</a></div>
-    <div class="cols"><section><div class="grid">${[0, 1, 2, 3, 4, 5, 6].map(i => `<span class="dow">${dateFmt(E.addDays('2023-01-01', i), { weekday: 'short' })}</span>`).join('')}${'<span></span>'.repeat(E.weekday(first))}
+  // the month we are in opens with what is coming, so late in the month it is not a list of what has passed
+  const cur = ym === now.slice(0, 7), soon = cur ? festivals(now, E.addDays(now, 120), S.city) : [], coming = soon.filter(f => f.yearly).slice(0, 5), vrats = soon.filter(f => !f.yearly && f.date <= E.addDays(now, 30));
+  const years = `<p class="acts">${(cur ? [y + 1, y] : [y]).map(k => `<a href="#year/${k}">${t('allYear')} ${k}</a>`).join('')}</p>`, starsH = S.people.length ? `<h2 class="rule gap">${t('starDays')}</h2>${whoBar()}${stars}` : '';
+  const head = `<div class="stepper"><a class="step" href="#calendar/${shift(-1)}" aria-label="${t('prevM')}">${icon('left')}</a><h2 class="when"><strong>${dateFmt(first, { month: 'long', year: 'numeric' })}</strong><span>${masas}</span></h2><a class="step" href="#calendar/${shift(1)}" aria-label="${t('nextM')}">${icon('right')}</a></div>`, grid = `<div class="grid">${[0, 1, 2, 3, 4, 5, 6].map(i => `<span class="dow">${dateFmt(E.addDays('2023-01-01', i), { weekday: 'short' })}</span>`).join('')}${'<span></span>'.repeat(E.weekday(first))}
     ${days.map(({ x, d, f, v }) => { const k = v.find(q => q.id === 'pou' || q.id === 'ama'), T = d && d.tithi[0].i, label = [dayLong(x), d && tithiName(T), ...[...f, ...v].map(q => fest(q.id))].filter(Boolean).join(', ');
       return `<a href="#day/${x}" class="cell${f.length ? ' fest' : ''}${x === now ? ' is' : ''}"${x === now ? ' aria-current="date"' : ''} aria-label="${esc(label)}"><b>${+x.slice(8)}</b>${k ? `<i class="moon ${k.id}"></i>` : ''}<small>${f.length ? f.map(q => fest(q.id)).join(', ') : v.length ? fest(v[0].id) : d ? w(W.tithis, T === 29 ? 15 : T % 15) : ''}</small>${v.length && !f.length ? '<u></u>' : ''}</a>`; }).join('')}</div>
-    <p class="key"><span><i class="kf"></i>${t('festK')}</span><span><i class="kv"></i>${t('vratK')}</span><span><i class="moon pou"></i>${fest('pou')}</span><span><i class="moon ama"></i>${fest('ama')}</span></p></section>
-    <section><h2 class="rule">${t('festT')}</h2>${big.length ? listOf(big) : `<p class="msg">${t('noFest')}</p>`}<p class="acts"><a href="#year/${y}">${t('allYear')} ${y}</a></p><h2 class="rule gap">${t('vratT')}</h2>${listOf(small)}
-    ${S.people.length ? `<h2 class="rule gap">${t('starDays')}</h2>${whoBar()}${stars}` : ''}<p class="msg">${t('festNote')}</p></section></div>`;
+    <p class="key"><span><i class="kf"></i>${t('festK')}</span><span><i class="kv"></i>${t('vratK')}</span><span><i class="moon pou"></i>${fest('pou')}</span><span><i class="moon ama"></i>${fest('ama')}</span></p>`;
+  out.innerHTML = `<h1 class="vh">${t('navCal')}</h1>${cur ? '' : head}<div class="cols">${cur ? `<section><h2 class="rule">${t('coming')}</h2>${listAbout(coming, true)}${years}</section><section>${head}${grid}</section>
+    <section class="full"><h2 class="rule">${t('vrat30')}</h2>${listAbout(vrats, true)}${starsH}` : `<section>${grid}</section>
+    <section><h2 class="rule">${t('festT')}</h2>${big.length ? listAbout(big) : `<p class="msg">${t('noFest')}</p>`}${years}<h2 class="rule gap">${t('vratT')}</h2>${listAbout(small)}${starsH}`}
+    <p class="msg">${t('festNote')}</p></section></div>`;
   if (mine !== run) return;
 }
 async function showYear(y) {
@@ -1712,6 +1784,14 @@ function reading(rashi, b, o) {
   if (sade && !sade.started && !(g.shani.next[0] && g.shani.next[0].s >= sade.s)) add(sade.s, `${monY(sade.s)} – ${monY(sade.e)}`, t('sadeS'), w(W.shaniM, 11), 'C');
   return `<h2 class="rule">${t('nowH')}</h2>${gist(g, rashi)}<ul class="now">${items.join('')}</ul><p class="msg">${t('genM')}</p><h2 class="rule gap">${t('aheadT')}</h2><ul class="ahead">${ahead.sort((p, q) => p.s - q.s).map(x => x.x).join('')}</ul>`;
 }
+/** The figures panchangams print at Ugadi, for one rashi or two, with the coming year's from two months before. */
+function ugadiHtml(rs) {
+  if (!Site.figures) return '';
+  const now = today(), a = E.ugadiFigures(now), list = [[a, 'ugT', a.next], ...(E.addDays(now, 60) >= a.next ? [[E.ugadiFigures(a.next), 'ugNx', a.next]] : [])], or = x => x.join(` ${t('or')} `), K = ['ugIn', 'ugOut', 'ugRes', 'ugDis'], v = x => [x.income, x.expense, x.respect, or(x.disrespect)];
+  const d = x => dateFmt(x, { day: 'numeric', month: 'short', year: 'numeric' });
+  return `<section class="part">${list.map(([f, k, day]) => `<h2 class="rule">${say(k, w(W.years, f.samvatsara), d(day))}</h2>${rs.map(r => `${rs.length > 1 ? `<h3>${say('ifRashi', w(W.rashis, r))}</h3>` : ''}<dl class="ug">${v(f.rashis[r]).map((x, i) => `<div><dt>${t(K[i])}</dt><dd>${x}</dd></div>`).join('')}</dl>`).join('')}
+    <p class="msg">${t('ugN')}</p><details class="noprint"><summary>${t('ugAll')}</summary><table class="ugt"><tr><th scope="col">${t('rashi')}</th>${K.map(k => `<th scope="col">${t(k).replace(/ \(.*/, '')}</th>`).join('')}</tr>${f.rashis.map((x, i) => `<tr${rs.includes(i) ? ' class="cur"' : ''}><th scope="row">${w(W.rashis, i)}</th>${v(x).map(z => `<td>${String(z).replace(/ .* /, ' / ')}</td>`).join('')}</tr>`).join('')}</table><p class="msg">${t('ugM')}</p></details>`).join('')}</section>`;
+}
 /** Where the two methods put a birth in different periods now, says so; the page above then gives no meaning. */
 function differs(b, o) {
   const now = Date.now(), [T, D] = (S.method === 'surya' ? [b, o] : [o, b]).map(x => running(x, now)); if (!T || !D) return '';
@@ -1749,7 +1829,7 @@ function chartHtml(q, p) {
   return `<h1 class="title">${t('navJ')}</h1>${whoBar(false, !p)}
     <div class="sum gap"><p>${q.name ? esc(q.name) + ', ' : ''}${dayLong(q.date)}, ${timeIn(b.t, q.city.tz)}, ${esc(cityName(q.city))}</p><h2 class="big">${w(W.stars, b.star)}</h2><p class="padam">${t('padam')} ${b.pada + 1}, ${w(W.rashis, b.rashi)} ${t('rashi').toLowerCase()} · ${w(W.rashis, b.lagna.rashi)} ${t('lagna').toLowerCase()}${b.lagnaEdge != null ? ` <small>(${say('lagnaEdge', w(W.rashis, b.lagnaEdge))})</small>` : ''}</p>${same ? '' : `<p class="msg">${t('by_' + S.method)}</p>`}
     ${warn.map(x => `<p class="warn">${x}</p>`).join('')}<p class="acts">${S.chart ? `<button type="button" class="go" data-keep>${t('saveJ')}</button>` : used ? `<span class="ok">✓ ${t('using')}</span>` : ''}${p && !used ? `<span>${t('savedIs')} <strong>${starPada(p.star, p.pada)}</strong></span><button type="button" class="link" data-use="${b.star},${b.pada}">${t('useO')}</button>` : ''}<button type="button" class="link" data-edit>${t('editB')}</button>${p && p.birth && !S.chart ? `<button type="button" class="link" data-forget>${t('forget')}</button>` : ''}</p>${S.chart ? `<p class="msg">${t('saveWhy')}</p>` : ''}${two}</div>
-    ${readingHtml(rs, b, o)}
+    ${readingHtml(rs, b, o)}${ugadiHtml(rs)}
     <section class="part"><h2 class="rule">${t('chakram')}</h2><div class="charts">${chakram(b, t('rashiC'), p => p.rashi)}</div><p class="msg">${t('chHow')}</p>
     <details class="noprint"><summary>${t('houseT')}</summary>${housesHtml(b)}</details>
     <details class="noprint"><summary>${t('meanT')}</summary><dl class="mean">${['star', 'rashi', 'lagna', 'dasha'].map(k => `<dt>${t(k)}</dt><dd>${t('mean_' + k)}</dd>`).join('')}</dl><p class="msg">${W.short.map((x, i) => `${x[S.lang]} ${i === 9 ? t('lagna') : w(W.planets, i)}`).join(', ')}</p></details>
@@ -1809,7 +1889,7 @@ function showJathakam() {
     out.innerHTML = chartHtml(q, p); const go = () => { $('#tr').innerHTML = $('#ts').value === '' ? '' : told(q, +$('#ts').value, $('#tp').value === '' ? null : +$('#tp').value); }; $('#ts').onchange = go; $('#tp').onchange = go; return;
   }
   const v = q || { name: p ? p.name : '' }, R = p ? E.rashisOf(p) : [];
-  out.innerHTML = `<h1 class="title">${t('navJ')}</h1>${whoBar(false, !p)}${p && !q ? `<p class="padam sub">${starPada(p.star, p.pada)} · ${rashiName(p)}</p>${readingHtml(R)}<h2 class="rule gap">${t('chakram')}</h2>` : ''}<p class="lead">${t(p && !q ? 'needB' : 'chartNeeds')}</p>${birthForm(v)}`;
+  out.innerHTML = `<h1 class="title">${t('navJ')}</h1>${whoBar(false, !p)}${p && !q ? `<p class="padam sub">${starPada(p.star, p.pada)} · ${rashiName(p)}</p>${readingHtml(R)}${ugadiHtml(R)}<h2 class="rule gap">${t('chakram')}</h2>` : ''}<p class="lead">${t(p && !q ? 'needB' : 'chartNeeds')}</p>${birthForm(v)}`;
   wireBirth(v);
 }
 
