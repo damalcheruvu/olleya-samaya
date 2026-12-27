@@ -194,6 +194,7 @@ fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:.75rem 0;
     <p>ಲಾಗಿನ್, ಜಾಹೀರಾತು, ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ. ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಬಳಸುತ್ತದೆ. ಊರು, ನಕ್ಷತ್ರಗಳು, ಭಾಷೆ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ. ನೀವು ಜಾತಕ ಉಳಿಸಿದರೆ ಮಾತ್ರ ಹುಟ್ಟಿದ ವಿವರಗಳು ಉಳಿಯುತ್ತವೆ. ಊರುಗಳ ಹೆಸರು: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>
   </div>
   <div id="rules"></div></details>
+  <p class="sis"><a href="festivals/" data-t="byCity">Festival dates, city by city</a></p>
   <p class="sis">Telugu panchangam: <a lang="te" href="https://damalcheruvu.github.io/manchi-samayam/">మంచి సమయం (Manchi Samayam)</a></p>
 </div></footer>
 <dialog id="cityDlg" aria-labelledby="cityT"><div id="cityBody"></div><form method="dialog"><button class="go" data-t="done"></button></form></dialog>
@@ -506,6 +507,8 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
    sunrise ('early': the day it begins), or failing that the day it begins.
    An edition shows only the festivals it has a name for, so this list can hold more than one tradition's. */
 (function (root, v) { if (typeof module === 'object' && module.exports) module.exports = v; else root.Festivals = v; })(typeof self !== 'undefined' ? self : this, {
+  /** The address of a festival's own page, from its English name. */
+  slug: name => name.replace(/ \(.*?\)| begins$/g, '').toLowerCase().replace(/[^a-z]+/g, '-'),
   YEARLY: [
     { id: 'ugadi', m: 0, t: 0, at: 'rise' },
     { id: 'rama', m: 0, t: 8, at: 'noon' },
@@ -1313,6 +1316,7 @@ const W = (() => {
       cal: ['Add to calendar', 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ'], wa: ['Send on WhatsApp', 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ'],
       // calendar
       prevM: ['Previous month', 'ಹಿಂದಿನ ತಿಂಗಳು'], nextM: ['Next month', 'ಮುಂದಿನ ತಿಂಗಳು'], festT: ['Festivals this month', 'ಈ ತಿಂಗಳ ಹಬ್ಬಗಳು'], vratT: ['Vratas this month', 'ಈ ತಿಂಗಳ ವ್ರತಗಳು'], noFest: ['No major festival this month.', 'ಈ ತಿಂಗಳು ಮುಖ್ಯ ಹಬ್ಬ ಇಲ್ಲ.'], festK: ['Festival', 'ಹಬ್ಬ'], vratK: ['Vrata', 'ವ್ರತ'], allYear: ['All festivals in', 'ಎಲ್ಲಾ ಹಬ್ಬಗಳು:'], festOf: ['Festivals in', 'ಹಬ್ಬಗಳು'], addAll: ['Add all to my calendar', 'ಎಲ್ಲವನ್ನೂ ನನ್ನ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ'], backCal: ['Month view', 'ತಿಂಗಳ ನೋಟ'],
+      byCity: ['Festival dates, city by city', 'ಊರುಗಳ ಪ್ರಕಾರ ಹಬ್ಬದ ದಿನಾಂಕಗಳು'], elsewhere: ['Dates in other cities', 'ಬೇರೆ ಊರುಗಳಲ್ಲಿ ದಿನಾಂಕ'],
       coming: ['Coming festivals', 'ಮುಂಬರುವ ಹಬ್ಬಗಳು'], vrat30: ['Vratas in the next 30 days', 'ಮುಂದಿನ 30 ದಿನಗಳ ವ್ರತಗಳು'], ugIn: ['Income (adaya)', 'ಆದಾಯ'], ugOut: ['Expense (vyaya)', 'ವ್ಯಯ'], ugRes: ['Respect (rajapujya)', 'ರಾಜಪೂಜ್ಯ'], ugDis: ['Disrespect (avamana)', 'ಅವಮಾನ'], ugAll: ['All 12 rashis', 'ಎಲ್ಲಾ ರಾಶಿಗಳು'], ugN: ['The same for everyone of this rashi. A custom, not a forecast of your money.', 'ಈ ರಾಶಿಯ ಎಲ್ಲರಿಗೂ ಒಂದೇ. ಇದು ಆಚಾರ, ಭವಿಷ್ಯವಲ್ಲ.'], ugM: ['Worked out from the rashi and the weekday of Ugadi. Where two figures are shown, panchangas differ.', 'ರಾಶಿ ಮತ್ತು ಯುಗಾದಿಯ ವಾರದಿಂದ ಲೆಕ್ಕ ಹಾಕಿದವು. ಎರಡು ಅಂಕಿ ಇದ್ದರೆ ಪಂಚಾಂಗಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಇದೆ.'],
       festNote: ['Dates are worked out for your city, so they can be a day different from India. Temples and families sometimes keep a different day.', 'ದಿನಾಂಕಗಳು ನಿಮ್ಮ ಊರಿಗೆ ಲೆಕ್ಕ ಹಾಕಿದವು, ಆದ್ದರಿಂದ ಭಾರತಕ್ಕಿಂತ ಒಂದು ದಿನ ವ್ಯತ್ಯಾಸ ಇರಬಹುದು. ದೇವಸ್ಥಾನ, ಮನೆಯ ಆಚಾರದಂತೆಯೂ ದಿನ ಬದಲಾಗಬಹುದು.'],
       starDays: ['Days to note', 'ಗಮನಿಸಬೇಕಾದ ದಿನಗಳು'], janmaD: ['Birth star runs (Janma nakshatra)', 'ಜನ್ಮ ನಕ್ಷತ್ರ'], ashtama: ['Days to go easy (Chandrashtama)', 'ಚಂದ್ರಾಷ್ಟಮ'],
@@ -1641,7 +1645,7 @@ async function showDay(date, id) {
   if ($('#nextG')) { const x = await nextGood(date, mine); if (mine !== run) return; if (x) $('#nextG').outerHTML = x; await pause(); if (mine !== run) return; }
   const F = festivals(date, E.addDays(date, 45), S.city), here = F.filter(f => f.date === date), next = F.filter(f => f.date > date);
   $('#send').href = waLink(dayMessage(d, here));
-  if (here.length) { $('#festNow').innerHTML = here.map(f => `<strong>${fest(f.id)}</strong>`).join(', ') + here.map(f => `<small>${w(W.about, f.id)}</small>`).join(''); $('#festNow').hidden = false; }
+  if (here.length) { $('#festNow').innerHTML = here.map(f => `<strong>${fest(f.id)}</strong>`).join(', ') + here.map(f => `<small>${w(W.about, f.id)} <a href="festivals/${Festivals.slug(W.fest[f.id][0])}/">${t('elsewhere')}</a></small>`).join(''); $('#festNow').hidden = false; }
   const up = [...next.filter(f => f.yearly).slice(0, 3), ...next.filter(f => !f.yearly).slice(0, 3)].sort((a, b) => a.date < b.date ? -1 : 1);
   $('#soon').innerHTML = `<h2 class="rule">${t('soon')}</h2><ul class="fests">${up.map(festRow).join('')}</ul><p class="acts"><a href="#calendar">${t('seeCal')}</a></p>`;
 }
